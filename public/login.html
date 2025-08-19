@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Pro Launch</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #7a3ff5, #3f8ef5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      width: 350px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    h1 {
+      color: #7a3ff5;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      text-align: left;
+      margin: 10px 0 5px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      background: #7a3ff5;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .note {
+      font-size: 13px;
+      margin-top: 15px;
+      color: #555;
+    }
+    .register-link {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+    .register-link a {
+      color: #7a3ff5;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>Pro Launch</h1>
+    <form id="loginForm">
+      <label for="role">Select Role</label>
+      <select id="role" required>
+        <option value="">-- Choose Role --</option>
+        <option value="student">Student</option>
+        <option value="company">Company</option>
+        <option value="admin">Admin</option>
+      </select>
+
+      <label for="username">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" required>
+
+      <button type="submit">Login</button>
+    </form>
+    <p class="note">Login will redirect based on your role.</p>
+
+    <div class="register-link">
+      Don’t have an account? <a href="registration.html">Register here</a>
+    </div>
+    <div class="register-link" style="margin-top: 10px;">
+      <a href="forgot-password.html">Forgot Password?</a>
+    </div>
+  </div>
+
+  <script>
+    // This script will be updated later to use fetch
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop form refresh
+      const role = document.getElementById("role").value;
+
+      if(role === "student") {
+        window.location.href = "/student/dashboard.html";
+      }
+      else if(role === "company") {
+        window.location.href = "/company/dashboard.html";
+      }
+      else if(role === "admin") {
+        window.location.href = "/admin/dashboard.html";
+      }
+      else {
+        alert("Please select a role to continue.");
+      }
+    });
+  </script>
+</body>
+</html>

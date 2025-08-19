@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Application Detail</title>
+<style>
+  body { font-family: sans-serif; background: #f7f7f9; padding: 20px; }
+  .container { max-width: 600px; margin: auto; }
+  h2 { color: #6a11cb; margin-bottom: 15px; }
+  .profile-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .profile-card p { margin: 8px 0; line-height: 1.5; }
+  .profile-card strong { color: #333; }
+  .profile-card a { color: #2575fc; text-decoration: none; }
+  .profile-card a:hover { text-decoration: underline; }
+  .buttons { display: flex; justify-content: space-around; margin-top: 20px; }
+  .btn { border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; color: white; font-weight: bold; }
+  .approve { background: #28a745; }
+  .reject { background: #dc3545; }
+  .pending { background: #ffc107; }
+  .btn:hover { opacity: 0.9; }
+  .back-link { display: block; text-align: center; margin-top: 20px; color: #6a11cb; text-decoration: none; }
+  .message { text-align: center; padding: 10px; border-radius: 6px; margin-top: 10px; display: none; }
+  .success { background-color: #d4edda; color: #155724; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Student Application</h2>
+  <div class="profile-card" id="profile-card">
+    <p>Loading details...</p>
+  </div>
+  <div id="message" class="message success"></div>
+  <a id="back-link" href="/company/dashboard.html" class="back-link">← Back to Applications</a>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const params = new URLSearchParams(window.location.search);
+        const applicationId = parseInt(params.get('applicationId'));
+        const profileCard = document.getElementById('profile-card');
+        const backLink = document.getElementById('back-link');
+
+        if (!applicationId) {
+            profileCard.innerHTML = '<p>No application specified.</p>';
+            return;
+        }
+
+        try {
+            const res = await fetch(`/api/applications?expand=1`);
+            const allApplications = await res.json();
+            const app = allApplications.find(a => a.id === applicationId);
+
+            if (!app) {
+                profileCard.innerHTML = '<p>Application not found.</p>';
+                return;
+            }
+
+            // Update back link to go to the correct internship's application list
+            if(app.internshipId) {
+                backLink.href = `/company/view-applications.html?internshipId=${app.internshipId}`;
+            }
+
+            profileCard.innerHTML = `
+                <p><strong>Name:</strong> ${app.student.name}</p>
+                <p><strong>Email:</strong> <a href="mailto:${app.student.email}">${app.student.email}</a></p>
+                <p><strong>Department:</strong> ${app.student.department}</p>
+                <p><strong>Year:</strong> ${app.student.year}</p>
+                <p><strong>Applying for:</strong> ${app.internship.title}</p>
+                <p><strong>Application Status:</strong> ${app.status.charAt(0).toUpperCase() + app.status.slice(1)}</p>
+                <p><strong>Notes:</strong> ${app.notes || 'None'}</p>
+
+                <div class="buttons">
+                    <button class="btn approve" data-status="accepted">Approve ✅</button>
+                    <button class="btn pending" data-status="pending">Set to Pending ⌛</button>
+                    <button class="btn reject" data-status="rejected">Reject ❌</button>
+                </div>
+            `;
+
+            // Add event listeners to buttons
+            profileCard.querySelector('.buttons').addEventListener('click', async (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    const newStatus = e.target.dataset.status;
+                    updateApplicationStatus(applicationId, newStatus);
+                }
+            });
+
+        } catch (error) {
+            console.error('Failed to load student details:', error);
+            profileCard.innerHTML = '<p>Error loading details.</p>';
+        }
+    });
+
+    async function updateApplicationStatus(id, status) {
+        const messageDiv = document.getElementById('message');
+        try {
+            const response = await fetch(`/api/applications/${id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: status })
+            });
+            if (response.ok) {
+                messageDiv.textContent = `Application status updated to ${status}.`;
+                messageDiv.style.display = 'block';
+                setTimeout(() => location.reload(), 1500);
+            } else {
+                throw new Error('Failed to update status');
+            }
+        } catch (error) {
+            messageDiv.textContent = 'Error updating status.';
+            messageDiv.style.backgroundColor = '#f8d7da';
+            messageDiv.style.color = '#721c24';
+            messageDiv.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>

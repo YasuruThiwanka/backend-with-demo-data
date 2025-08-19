@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Management</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f7f7f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    .company-header {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .company-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .company-logo {
+      font-size: 40px;
+    }
+
+    .company-details h2 {
+        margin: 0;
+    }
+    .company-details p {
+        margin: 0;
+        font-size: 0.9em;
+        opacity: 0.9;
+    }
+
+    .active-postings {
+      text-align: center;
+    }
+
+    .active-postings h1 {
+      font-size: 40px;
+      margin: 0;
+    }
+
+    /* Banner */
+    .banner {
+      background: linear-gradient(135deg, #8e9efc, #a779e9);
+      margin: 20px;
+      padding: 30px;
+      border-radius: 15px;
+      color: white;
+      text-align: center;
+    }
+
+    .banner button {
+      margin-top: 15px;
+      background: white;
+      color: #6a11cb;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .banner button:hover {
+      background: #eee;
+    }
+
+    /* Internship Section */
+    .internship-section {
+      margin: 20px;
+    }
+
+    .internship-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .internship-card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .internship-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .internship-card h4 {
+        margin: 0 0 5px 0;
+        color: #6a11cb;
+    }
+
+    .internship-card .category {
+        font-size: 0.8em;
+        color: #555;
+        margin-bottom: 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+
+    .view-btn {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .view-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <!-- Company Header -->
+  <header class="company-header">
+    <div class="company-info">
+      <div class="company-logo">🏢</div>
+      <div class="company-details">
+        <h2 id="company-name">Company Name</h2>
+        <p id="company-industry">Industry</p>
+      </div>
+    </div>
+    <div class="active-postings">
+      <h1 id="active-postings-count">0</h1>
+      <p>Active Postings</p>
+    </div>
+  </header>
+
+  <!-- Post Internship Banner -->
+  <section class="banner">
+    <h3>Ready to find your next intern?</h3>
+    <p>Post a new internship and connect with talented students</p>
+    <button onclick="window.location.href='/company/post-internship.html'">
+      + Post a New Internship
+    </button>
+  </section>
+
+  <!-- Internship Listings -->
+  <section class="internship-section">
+    <h3>Your Active Internship Postings</h3>
+    <div class="internship-list" id="internship-list">
+      <!-- Internship cards will be injected here -->
+    </div>
+  </section>
+
+  <script>
+    // Assume a fixed company ID for this demo page, e.g., companyId = 101
+    const COMPANY_ID = 101;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            // Fetch company details
+            const companyRes = await fetch(`/api/companies/${COMPANY_ID}`);
+            const company = await companyRes.json();
+            document.getElementById('company-name').textContent = company.name;
+            document.getElementById('company-industry').textContent = company.industry;
+
+            // Fetch all internships and filter for this company
+            const internshipsRes = await fetch('/api/internships');
+            const allInternships = await internshipsRes.json();
+            const companyInternships = allInternships.filter(internship => internship.companyId === COMPANY_ID && internship.status === 'open');
+
+            // Update active postings count
+            document.getElementById('active-postings-count').textContent = companyInternships.length;
+
+            // Fetch all applications to count them per internship
+            const applicationsRes = await fetch('/api/applications');
+            const allApplications = await applicationsRes.json();
+
+            const internshipList = document.getElementById('internship-list');
+            internshipList.innerHTML = ''; // Clear placeholder
+
+            if (companyInternships.length === 0) {
+                internshipList.innerHTML = '<p>You have no active internship postings.</p>';
+                return;
+            }
+
+            companyInternships.forEach(internship => {
+                const applicantsCount = allApplications.filter(app => app.internshipId === internship.id).length;
+
+                const card = document.createElement('div');
+                card.className = 'internship-card';
+                card.innerHTML = `
+                    <div>
+                        <h4>${internship.title}</h4>
+                        <p class="category">${internship.mode}</p>
+                        <p>${internship.description}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>👥 ${applicantsCount} Applicants</span>
+                        <a class="view-btn" href="/company/view-applications.html?internshipId=${internship.id}">
+                            👁 View Applications
+                        </a>
+                    </div>
+                `;
+                internshipList.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error('Failed to load company dashboard data:', error);
+            document.getElementById('internship-list').innerHTML = '<p>Error loading data. Please try again later.</p>';
+        }
+    });
+  </script>
+</body>
+</html>

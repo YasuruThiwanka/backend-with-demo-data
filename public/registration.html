@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO LAUNCH - Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-attachment: fixed;
+            padding: 20px 0;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #6a11cb;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .radio-group {
+            margin-bottom: 25px;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .radio-option:hover {
+            background-color: rgba(106, 17, 203, 0.05);
+        }
+        .radio-option input {
+            margin-right: 12px;
+            accent-color: #6a11cb;
+            transform: scale(1.2);
+        }
+        .radio-option label {
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+            font-size: 15px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #6a11cb;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(106, 17, 203, 0.15);
+        }
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #6a11cb, transparent);
+            margin: 30px 0;
+            opacity: 0.3;
+        }
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+        }
+        .btn:hover {
+            background: linear-gradient(to right, #5d0fb9, #1f6ae8);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(106, 17, 203, 0.4);
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .back-link a {
+            color: #6a11cb;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+        .back-link a:hover {
+            color: #5d0fb9;
+            text-decoration: underline;
+        }
+        .role-form {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .role-form.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message-box {
+            text-align: center;
+            margin-bottom: 25px;
+            display: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .message-box.success {
+             color: #155724;
+             background-color: #d4edda;
+        }
+        .message-box.error {
+            color: #721c24;
+            background-color: #f8d7da;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>PRO LAUNCH</h1>
+            <p><strong>Registration</strong></p>
+            <p>Technology Internship Management Platform</p>
+        </div>
+
+        <div id="messageBox" class="message-box"></div>
+
+        <div class="radio-group">
+            <label style="display: block; margin-bottom: 15px; font-weight: 600; color: #555;">Register as</label>
+            <div class="radio-option">
+                <input type="radio" id="student" name="userType" value="student" checked>
+                <label for="student">Student</label>
+            </div>
+            <div class="radio-option">
+                <input type="radio" id="company" name="userType" value="company">
+                <label for="company">Company</label>
+            </div>
+        </div>
+
+        <!-- Student Form -->
+        <form id="studentForm" class="role-form active">
+            <div class="form-group">
+                <label for="studentName">Full Name</label>
+                <input type="text" id="studentName" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="studentEmail">Email Address</label>
+                <input type="email" id="studentEmail" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="studentDepartment">Degree Program</label>
+                <select id="studentDepartment" name="department" required>
+                    <option value="">Select your program</option>
+                    <option>Computer Science</option>
+                    <option>Information Technology</option>
+                    <option>Software Engineering</option>
+                    <option>Data Science</option>
+                    <option>Cybersecurity</option>
+                </select>
+            </div>
+             <div class="form-group">
+                <label for="studentYear">Year</label>
+                <input type="number" id="studentYear" name="year" placeholder="Enter your current year" required min="1" max="5">
+            </div>
+            <div class="form-group">
+                <label for="studentPassword">Password</label>
+                <input type="password" id="studentPassword" name="password" placeholder="Create a password" required>
+            </div>
+            <div class="divider"></div>
+            <button type="submit" class="btn">Register as Student</button>
+        </form>
+
+        <!-- Company Form -->
+        <form id="companyForm" class="role-form">
+            <div class="form-group">
+                <label for="companyName">Company Name</label>
+                <input type="text" id="companyName" name="name" placeholder="Enter company name" required>
+            </div>
+             <div class="form-group">
+                <label for="companyIndustry">Industry</label>
+                <input type="text" id="companyIndustry" name="industry" placeholder="e.g., Technology, Finance" required>
+            </div>
+            <div class="form-group">
+                <label for="companyEmail">Contact Email</label>
+                <input type="email" id="companyEmail" name="contactEmail" placeholder="Enter company contact email" required>
+            </div>
+             <div class="form-group">
+                <label for="companyPhone">Phone Number</label>
+                <input type="tel" id="companyPhone" name="phone" placeholder="Enter phone number">
+            </div>
+            <div class="form-group">
+                <label for="companyPassword">Password</label>
+                <input type="password" id="companyPassword" name="password" placeholder="Create a password" required>
+            </div>
+            <div class="divider"></div>
+            <button type="submit" class="btn">Register as Company</button>
+        </form>
+
+        <div class="back-link">
+            <a href="login.html">← Already have an account? Login</a>
+        </div>
+    </div>
+
+    <script>
+        // Show/hide forms based on role selection
+        document.querySelectorAll('input[name="userType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.role-form').forEach(form => form.classList.remove('active'));
+                document.getElementById(`${this.value}Form`).classList.add('active');
+            });
+        });
+
+        const messageBox = document.getElementById('messageBox');
+
+        // Handle Student Registration
+        document.getElementById('studentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const data = {
+                name: form.name.value,
+                email: form.email.value,
+                department: form.department.value,
+                year: parseInt(form.year.value),
+                status: 'Active' // Default status
+            };
+
+            try {
+                const response = await fetch('/api/students', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Registration failed');
+                }
+                messageBox.textContent = 'Registration successful! Redirecting to login...';
+                messageBox.className = 'message-box success';
+                messageBox.style.display = 'block';
+                setTimeout(() => window.location.href = 'login.html', 2000);
+            } catch (error) {
+                messageBox.textContent = error.message;
+                messageBox.className = 'message-box error';
+                messageBox.style.display = 'block';
+            }
+        });
+
+        // Handle Company Registration
+        document.getElementById('companyForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const data = {
+                name: form.name.value,
+                industry: form.industry.value,
+                contactEmail: form.contactEmail.value,
+                phone: form.phone.value
+            };
+
+            try {
+                const response = await fetch('/api/companies', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Registration failed');
+                }
+                messageBox.textContent = 'Registration successful! Redirecting to login...';
+                messageBox.className = 'message-box success';
+                messageBox.style.display = 'block';
+                setTimeout(() => window.location.href = 'login.html', 2000);
+            } catch (error) {
+                messageBox.textContent = error.message;
+                messageBox.className = 'message-box error';
+                messageBox.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

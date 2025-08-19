@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pro Launch — Internship Activity Monitoring Portal</title>
+<style>
+  :root{
+    /* THEME */
+    --brand:#6a11cb;        /* primary brand color */
+    --brand2:#8a3cf0;       /* lighter accent for gradients/hover */
+    --ink:#1f2937;          /* primary text */
+    --muted:#6b7280;        /* secondary text */
+    --bg:#f6f1ff;           /* soft lavender page background */
+    --card:#ffffff;         /* card/background surfaces */
+    --border:#e8defe;       /* borders that match lavender bg */
+    --shadow:0 8px 30px rgba(17, 24, 39, .06);
+    --radius:18px;
+  }
+  /* Header logo image */
+.brand-logo{
+  width:34px;
+  height:34px;
+  object-fit:contain;
+  display:block;
+}
+
+/* Hide the old gradient circle if present */
+.brand .logo{ display:none; }
+
+  /* Optional dark theme toggle */
+  [data-theme="dark"]{
+    --bg:#0f0b1b;
+    --card:#120e22;
+    --ink:#ece8ff;
+    --muted:#bbb3d9;
+    --border:#2a2042;
+    --shadow:0 12px 30px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.55);backdrop-filter:saturate(120%) blur(8px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .logo{width:34px;height:34px;border-radius:999px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800}
+  .brand span{font-size:20px;font-weight:700}
+  .right{display:flex;align-items:center;gap:12px}
+  .icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;cursor:pointer}
+  .login-btn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:none;padding:9px 16px;border-radius:12px;font-weight:600;cursor:pointer}
+  .login-btn:hover{opacity:.95}
+
+  /* Hero */
+  .hero{padding:46px 0}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+  .hero h1{font-size:64px;line-height:1.05;margin:0 0 6px 0;color:var(--brand)}
+  .hero h2{font-size:34px;margin:0 0 12px 0;color:#3b3f46}
+  .hero p{font-size:18px;color:var(--muted);max-width:680px}
+  .hero-img{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border);background:#fff}
+
+  /* Sections */
+  .section{padding:24px 0 54px}
+  .section-title{font-size:36px;margin:0 0 12px;color:var(--brand)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .about-img{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border);background:#fff}
+
+  /* Features */
+  .features .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:24px;text-align:center}
+  .feature-card h4{color:var(--brand);margin:0 0 8px 0;font-size:22px}
+  .feature-card p{color:var(--muted);margin:0}
+
+  /* How it works */
+  .how-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .how h3{font-size:36px;margin:0 0 12px;color:var(--brand)}
+  .steps p{margin:12px 0;color:var(--muted)}
+  .how-img{border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--border);background:#fff}
+
+  /* Footer */
+  footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);text-align:center}
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero-grid,.about-grid,.how-grid{grid-template-columns:1fr}
+    .features .grid{grid-template-columns:1fr}
+    .hero h1{font-size:44px}
+    .hero h2{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img src="./images/Image_fx (17).jpg" alt="Pro Launch logo" class="brand-logo">
+      <span>Pro Launch</span>
+    </div>
+    <div class="right">
+      <button class="icon-btn" id="themeToggle" title="Toggle dark mode">🌙</button>
+      <a href="login.html"><button class="login-btn">Login</button></a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Pro Launch</h1>
+      <h2>Internship Activity Monitoring Portal</h2>
+      <p>Your One-Stop Solution for Seamless Communication and Progress Tracking of Students in Internships.</p>
+    </div>
+    <div class="hero-img">
+      <!-- NOTE: The image paths will be broken. This is expected for now. -->
+      <img src="./images/original-22964c53ab1575c1054a3749a36a59d4.webp" alt="Students at campus illustration">
+    </div>
+  </div>
+</section>
+
+<!-- About Our Platform -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img">
+      <img src="./images/business-people-analyzing-growth-charts_52683-56719.avif" alt="Analytics dashboard illustration">
+    </div>
+    <div>
+      <h2 class="section-title">About Our Platform</h2>
+      <p>
+        Pro Launch is a web-based platform designed to automate internship processes. It serves students, companies, and faculty coordinators, simplifying applications, postings, and approvals
+      </p>
+      <p>
+        The Internship Management System (IMS) is designed to digitize and automate internship process for universities, students, and companies.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Key Features -->
+<section class="section features" id="features">
+  <div class="wrap">
+    <h2 class="section-title" style="text-align:center">Key Features </h2>
+    <div class="grid">
+      <article class="feature-card">
+        <h4>Apply for internships</h4>
+        <p>Students can apply for internships</p>
+      </article>
+      <article class="feature-card">
+        <h4>check status of applications</h4>
+        <p> Students can check status of thier applications.</p>
+      </article>
+      <article class="feature-card">
+        <h4>Centralized Monitoring</h4>
+        <p>Coordinators can monitor all student internships in one place</p>
+      </article>
+      <article class="feature-card">
+        <h4>Analytics & Reporting</h4>
+        <p>Able to view and analytics and reports to see internships performance</p>
+      </article>
+      <article class="feature-card">
+        <h4>internship posting</h4>
+        <p>manage and update internship openings</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section" id="how">
+  <div class="wrap how-grid">
+    <div class="steps">
+      <h3>How it works</h3>
+      <p><strong>Submission by Interns</strong><br>Interns mark attendance and submit daily reports detailing their work.</p>
+      <p><strong>Mentor Approval</strong><br>Either a college mentor or a company mentor can approve attendance and reports.</p>
+      <p><strong>Mentor Feedback</strong><br>Feedback is provided for each report, with an option for revisions if necessary.</p>
+      <p><strong>Performance Overview</strong><br>Mentors can view a detailed overview of intern performance presented in organized tables.</p>
+    </div>
+    <div class="how-img">
+      <img src="./images/pngtree-planning-schedule-concept-people-filling-out-the-schedule-on-giant-calendar-png-image_5335962.jpg" alt="Calendar and scheduling illustration">
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">© 2025 Pro Launch. All rights reserved.</div>
+</footer>
+
+<script>
+  // Simple dark-mode toggle
+  const btn = document.getElementById('themeToggle');
+  btn.addEventListener('click', () => {
+    const html = document.documentElement;
+    const dark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', dark ? 'light' : 'dark');
+    btn.textContent = dark ? '🌙' : '☀️';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5ff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      color: #7a3ff5;
+      margin: 0;
+    }
+    .nav-buttons button {
+      margin-left: 10px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background: #f0f0ff;
+      color: #333;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .nav-buttons button:hover {
+      background: #e0e0ff;
+    }
+    .nav-buttons a {
+        text-decoration: none;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section {
+      flex: 1;
+      min-width: 350px;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .section h2 {
+      color: #7a3ff5;
+      margin-bottom: 15px;
+    }
+
+    .internship-card {
+      background: #f9f9ff;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .internship-info p {
+      margin: 2px 0;
+    }
+
+    .type-tag {
+      background: #d3c7ff;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .apply-btn {
+      background: #7a3ff5;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .apply-btn:hover {
+      opacity: 0.9;
+    }
+
+    .status-tag {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: white;
+      text-transform: capitalize;
+    }
+    .status-pending { background: #ffc107; }
+    .status-accepted { background: #28a745; }
+    .status-rejected { background: #dc3545; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PRO LAUNCH</h1>
+  <div class="nav-buttons">
+    <a href="/student/profile.html"><button>Profile</button></a>
+    <a href="/login.html"><button id="logoutBtn">Logout</button></a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="section">
+    <h2>New Internship Postings</h2>
+    <div id="new-internships-list">
+        <p>Loading internships...</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>My Applied Internships</h2>
+    <div id="applied-internships-list">
+        <p>Loading your applications...</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Assume a fixed student ID for this demo page, e.g., studentId = 1
+  const STUDENT_ID = 1;
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        // Fetch all necessary data in parallel
+        const [internshipsRes, applicationsRes, companiesRes] = await Promise.all([
+            fetch('/api/internships'),
+            fetch('/api/applications?expand=1'),
+            fetch('/api/companies')
+        ]);
+
+        const allInternships = await internshipsRes.json();
+        const allApplications = await applicationsRes.json();
+        const allCompanies = await companiesRes.json();
+
+        const myApplications = allApplications.filter(app => app.studentId === STUDENT_ID);
+        const myAppliedInternshipIds = myApplications.map(app => app.internshipId);
+
+        // --- Populate New Internships ---
+        const newInternshipsList = document.getElementById('new-internships-list');
+        newInternshipsList.innerHTML = '';
+        const openInternships = allInternships.filter(internship =>
+            internship.status === 'open' && !myAppliedInternshipIds.includes(internship.id)
+        );
+
+        if (openInternships.length > 0) {
+            openInternships.forEach(internship => {
+                const company = allCompanies.find(c => c.id === internship.companyId);
+                const card = document.createElement('div');
+                card.className = 'internship-card';
+                card.innerHTML = `
+                    <div class="internship-info">
+                        <p><strong>${internship.title}</strong></p>
+                        <p>${company ? company.name : 'Unknown Company'} | ${internship.mode}</p>
+                    </div>
+                    <div>
+                        <a class="apply-btn" href="/student/internship.html?id=${internship.id}">View & Apply</a>
+                    </div>
+                `;
+                newInternshipsList.appendChild(card);
+            });
+        } else {
+            newInternshipsList.innerHTML = '<p>No new internships available for you at the moment.</p>';
+        }
+
+
+        // --- Populate My Applied Internships ---
+        const appliedInternshipsList = document.getElementById('applied-internships-list');
+        appliedInternshipsList.innerHTML = '';
+
+        if (myApplications.length > 0) {
+            myApplications.sort((a, b) => new Date(b.appliedAt) - new Date(a.appliedAt)); // Show newest first
+            myApplications.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'internship-card';
+                card.innerHTML = `
+                    <div class="internship-info">
+                        <p><strong>${app.internship.title}</strong></p>
+                        <p>${app.company.name}</p>
+                        <p>Applied on ${new Date(app.appliedAt).toLocaleDateString()}</p>
+                    </div>
+                    <div><span class="status-tag status-${app.status}">${app.status}</span></div>
+                `;
+                appliedInternshipsList.appendChild(card);
+            });
+        } else {
+            appliedInternshipsList.innerHTML = '<p>You have not applied to any internships yet.</p>';
+        }
+
+    } catch (error) {
+        console.error('Failed to load dashboard data:', error);
+        document.getElementById('new-internships-list').innerHTML = '<p>Error loading data.</p>';
+        document.getElementById('applied-internships-list').innerHTML = '<p>Error loading data.</p>';
+    }
+  });
+</script>
+
+</body>
+</html>
